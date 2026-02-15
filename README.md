@@ -2,7 +2,7 @@
 
 A real-time voice emotion detection and mood tracking web application that analyzes your voice to detect emotions and provide insights into your emotional patterns.
 
-## 🌟 Features
+##  Features
 
 ### Core Functionality
 - **Real-time Voice Recording**: Capture audio through your microphone with visual feedback
@@ -27,7 +27,7 @@ A real-time voice emotion detection and mood tracking web application that analy
 - **Recent History**: Quick view of your latest emotion recordings
 - **Insights & Recommendations**: Personalized suggestions based on your patterns
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - Node.js 18+ 
@@ -62,7 +62,7 @@ A real-time voice emotion detection and mood tracking web application that analy
 4. View your emotion analysis results
 5. Explore the dashboard for insights
 
-## 🛠️ Technical Stack
+##  Technical Stack
 
 ### Frontend
 - **Next.js 14** - React framework with App Router
@@ -80,7 +80,7 @@ A real-time voice emotion detection and mood tracking web application that analy
 - **React Hooks** - Local state management
 - **Zustand** - Global state (planned for future features)
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 moodmirror-voice-emotion/
@@ -99,7 +99,7 @@ moodmirror-voice-emotion/
 └── package.json          # Dependencies and scripts
 ```
 
-## 🎯 Core Components
+##  Core Components
 
 ### VoiceRecorder
 - Handles microphone permissions
@@ -120,7 +120,7 @@ moodmirror-voice-emotion/
 - Insights and recommendations
 - Time-based filtering
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 ### Planned Features
 - **User Authentication**: Personal accounts and data persistence
@@ -136,7 +136,7 @@ moodmirror-voice-emotion/
 - **Context Awareness**: Consider conversation context
 - **Emotion Intensity**: Detect emotion strength levels
 
-## 🎨 Design System
+##  Design System
 
 ### Color Palette
 - **Primary**: Blue gradient (#0ea5e9 to #8b5cf6)
@@ -155,7 +155,7 @@ moodmirror-voice-emotion/
 - **Emotion Transitions**: Smooth emotion display animations
 - **Dashboard Loading**: Progressive data loading animations
 
-## 🔒 Privacy & Security
+##  Privacy & Security
 
 ### Data Handling
 - **Local Processing**: Audio is processed locally in the browser
@@ -169,7 +169,7 @@ moodmirror-voice-emotion/
 - Local storage only for user preferences
 - Clear data deletion options
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -190,7 +190,7 @@ moodmirror-voice-emotion/
 - Check internet connection
 - Ensure Node.js version is 18+
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -198,7 +198,7 @@ moodmirror-voice-emotion/
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - **Web Audio API** for audio processing capabilities
 - **Framer Motion** for smooth animations
