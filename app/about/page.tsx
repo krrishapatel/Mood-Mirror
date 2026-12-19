@@ -12,33 +12,6 @@ export default function AboutPage() {
     { number: 'On-device', label: 'Audio never leaves your browser', icon: Shield }
   ]
 
-  const team = [
-    {
-      name: 'Dr. Sarah Chen',
-      role: 'Chief AI Scientist',
-      bio: 'Leading researcher in emotion recognition with 15+ years in machine learning and computational linguistics.',
-      avatar: 'SC'
-    },
-    {
-      name: 'Marcus Rodriguez',
-      role: 'Head of Engineering',
-      bio: 'Full-stack developer and system architect with expertise in real-time audio processing and scalable systems.',
-      avatar: 'MR'
-    },
-    {
-      name: 'Dr. Emily Watson',
-      role: 'Clinical Psychologist',
-      bio: 'Specialist in digital mental health and user experience design for wellness applications.',
-      avatar: 'EW'
-    },
-    {
-      name: 'Alex Kim',
-      role: 'Product Manager',
-      bio: 'Passionate about creating intuitive user experiences and driving product innovation in mental wellness.',
-      avatar: 'AK'
-    }
-  ]
-
   const values = [
     {
       icon: Heart,
@@ -161,41 +134,6 @@ export default function AboutPage() {
           </div>
         </motion.section>
 
-        {/* Team Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mb-20"
-        >
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">Meet Our Team</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              The passionate individuals behind MoodMirror, combining expertise in AI, 
-              psychology, engineering, and user experience design.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            {team.map((member, index) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
-                className="emotion-card p-6 text-center"
-              >
-                <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white font-bold text-xl">{member.avatar}</span>
-                </div>
-                <h3 className="font-semibold text-gray-800 mb-2">{member.name}</h3>
-                <p className="text-blue-600 text-sm mb-3">{member.role}</p>
-                <p className="text-gray-600 text-sm">{member.bio}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
-
         {/* Values Section */}
         <motion.section
           initial={{ opacity: 0, y: 40 }}
@@ -250,22 +188,18 @@ export default function AboutPage() {
             
             <div className="space-y-6 text-gray-600">
               <p>
-                MoodMirror was born from a simple observation: while technology has advanced 
-                tremendously in understanding human behavior, it often fails to grasp the 
-                nuances of human emotion. Our founder, Dr. Sarah Chen, experienced this 
-                firsthand when working on AI systems that could recognize faces but couldn't 
-                understand the emotions behind them.
+                MoodMirror started as a simple question: how much of what we feel shows up in our
+                voice? The first version only simulated an answer. This one actually listens.
               </p>
               <p>
-                In 2022, after years of research in emotion recognition and computational 
-                linguistics, our team came together with a shared vision: to create technology 
-                that truly understands human emotions. We started with voice analysis because 
-                the human voice carries rich emotional information that's often overlooked.
+                The emotion model is a small convolutional network trained on log-mel spectrograms
+                of the RAVDESS speech dataset. It was evaluated on actors it never heard during
+                training, and it runs entirely in your browser, so your recordings never leave your
+                device.
               </p>
               <p>
-                Today, MoodMirror represents the culmination of that vision - a platform that 
-                combines cutting-edge AI with deep understanding of human psychology, all while 
-                maintaining the highest standards of privacy and user experience.
+                It recognizes 8 emotions from acted speech. Real everyday voices are harder, so treat
+                its guesses as a starting point for reflection, not a diagnosis.
               </p>
             </div>
           </div>
@@ -288,9 +222,6 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold">
               Try MoodMirror
-            </button>
-            <button className="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-300 font-semibold">
-              Join Our Team
             </button>
           </div>
         </motion.div>
