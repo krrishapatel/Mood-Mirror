@@ -274,8 +274,9 @@ export default function ContactPage() {
             <div className="emotion-card p-6">
               <h3 className="font-semibold text-gray-800 mb-3">How accurate is the emotion detection?</h3>
               <p className="text-gray-600">
-                Our advanced AI model achieves over 85% accuracy in emotion detection, 
-                with continuous improvements through machine learning.
+                On held-out speakers from the RAVDESS dataset, the model picks the right one of 8 emotions
+                53.75% of the time (chance is 12.5%). It was trained on acted English speech, so expect
+                lower accuracy on everyday voices.
               </p>
             </div>
             <div className="emotion-card p-6">

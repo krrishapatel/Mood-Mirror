@@ -27,8 +27,7 @@ export default function EmotionDashboard({
     if (emotionHistory.length === 0) return null
 
     const emotionCounts: Record<EmotionType, number> = {
-      happy: 0, sad: 0, angry: 0, calm: 0, excited: 0, anxious: 0, neutral: 0,
-      surprised: 0, disgusted: 0, fearful: 0
+      neutral: 0, calm: 0, happy: 0, sad: 0, angry: 0, fearful: 0, disgust: 0, surprised: 0
     }
 
     const totalConfidence = emotionHistory.reduce((sum, emotion) => sum + emotion.confidence, 0)
@@ -69,12 +68,10 @@ export default function EmotionDashboard({
       sad: 'bg-emotion-sad',
       angry: 'bg-emotion-angry',
       calm: 'bg-emotion-calm',
-      excited: 'bg-emotion-excited',
-      anxious: 'bg-emotion-anxious',
-      neutral: 'bg-emotion-neutral',
-      surprised: 'bg-purple-500',
-      disgusted: 'bg-green-600',
-      fearful: 'bg-red-700'
+      fearful: 'bg-emotion-fearful',
+      disgust: 'bg-emotion-disgust',
+      surprised: 'bg-emotion-surprised',
+      neutral: 'bg-emotion-neutral'
     }
     return colors[emotion] || 'bg-gray-500'
   }
@@ -244,7 +241,7 @@ export default function EmotionDashboard({
               Your dominant emotion is {emotionStats.dominantEmotion}. 
               {emotionStats.dominantEmotion === 'happy' && ' Keep up the positive energy!'}
               {emotionStats.dominantEmotion === 'sad' && ' Consider talking to someone or doing something you enjoy.'}
-              {emotionStats.dominantEmotion === 'anxious' && ' Try some deep breathing exercises or meditation.'}
+              {emotionStats.dominantEmotion === 'fearful' && ' Try some deep breathing exercises or meditation.'}
               {emotionStats.dominantEmotion === 'calm' && ' You seem to be in a good, balanced state.'}
             </p>
           </div>

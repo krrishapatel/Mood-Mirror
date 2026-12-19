@@ -144,8 +144,8 @@ export default function FeaturesPage() {
             Ready to Experience the Future of Emotion Detection?
           </h2>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            Join thousands of users who are already discovering their emotional patterns 
-            and improving their mental wellness with MoodMirror.
+            Record a few seconds of speech and see what the model hears. It runs entirely
+            in your browser, so your audio never leaves your device.
           </p>
           <button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 text-lg font-semibold">
             Get Started Now

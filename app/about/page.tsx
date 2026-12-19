@@ -6,10 +6,10 @@ import { Users, Target, Award, Lightbulb, Heart, Globe, Zap, Shield } from 'luci
 
 export default function AboutPage() {
   const stats = [
-    { number: '10K+', label: 'Active Users', icon: Users },
-    { number: '95%', label: 'Accuracy Rate', icon: Target },
+    { number: '8', label: 'Emotions recognized', icon: Users },
+    { number: '53.75%', label: 'Test accuracy, 8 emotions', icon: Target },
     { number: '24/7', label: 'Availability', icon: Zap },
-    { number: '100%', label: 'Privacy First', icon: Shield }
+    { number: 'On-device', label: 'Audio never leaves your browser', icon: Shield }
   ]
 
   const team = [

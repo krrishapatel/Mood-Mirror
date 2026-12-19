@@ -71,6 +71,7 @@ export default function Home() {
                 onEmotionDetected={handleEmotionDetected}
                 isRecording={isRecording}
                 isAnalyzing={isAnalyzing}
+                onAnalysisFailed={() => setIsAnalyzing(false)}
               />
             </div>
 

@@ -25,8 +25,9 @@ module.exports = {
           sad: '#3b82f6',
           angry: '#ef4444',
           calm: '#10b981',
-          excited: '#f97316',
-          anxious: '#8b5cf6',
+          fearful: '#8b5cf6',
+          disgust: '#65a30d',
+          surprised: '#f97316',
           neutral: '#6b7280',
         }
       },

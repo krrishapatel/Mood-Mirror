@@ -4,7 +4,9 @@
   "description": "Real-time voice emotion detection and mood tracking platform",
   "main": "index.js",
   "scripts": {
+    "predev": "node scripts/copy-ort-wasm.js",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-ort-wasm.js",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -29,7 +31,8 @@
     "react-hook-form": "^7.48.0",
     "react-hot-toast": "^2.4.0",
     "clsx": "^2.0.0",
-    "tailwind-merge": "^2.0.0"
+    "tailwind-merge": "^2.0.0",
+    "onnxruntime-web": "^1.31.1"
   },
   "devDependencies": {
     "eslint": "^8.0.0",

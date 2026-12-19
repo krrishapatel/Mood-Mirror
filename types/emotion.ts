@@ -1,22 +1,27 @@
 export interface EmotionData {
   emotion: EmotionType;
   confidence: number;
+  probabilities?: Record<EmotionType, number>;
+  backend?: 'webgpu' | 'wasm';
+  inferenceMs?: number;
   timestamp: Date;
   audioDuration: number;
   userId?: string;
 }
 
-export type EmotionType = 
-  | 'happy' 
-  | 'sad' 
-  | 'angry' 
-  | 'calm' 
-  | 'excited' 
-  | 'anxious' 
-  | 'neutral' 
-  | 'surprised' 
-  | 'disgusted' 
-  | 'fearful';
+// The eight RAVDESS emotion classes, in the model's output order (see ml/prepare.py).
+export const EMOTION_LABELS = [
+  'neutral',
+  'calm',
+  'happy',
+  'sad',
+  'angry',
+  'fearful',
+  'disgust',
+  'surprised',
+] as const;
+
+export type EmotionType = (typeof EMOTION_LABELS)[number];
 
 export interface EmotionConfig {
   sensitivity: number;

@@ -10,6 +10,7 @@ import {
   Zap, 
   AlertTriangle, 
   Meh,
+  ThumbsDown,
   TrendingUp,
   Clock
 } from 'lucide-react'
@@ -18,7 +19,7 @@ interface EmotionDisplayProps {
   emotionData: EmotionData
 }
 
-const emotionConfig = {
+const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bgColor: string; borderColor: string; description: string; emoji: string }> = {
   happy: {
     icon: Smile,
     color: 'text-emotion-happy',
@@ -51,21 +52,29 @@ const emotionConfig = {
     description: 'You sound peaceful and relaxed.',
     emoji: '😌'
   },
-  excited: {
-    icon: Zap,
-    color: 'text-emotion-excited',
-    bgColor: 'bg-emotion-excited/10',
-    borderColor: 'border-emotion-excited/20',
-    description: 'You sound enthusiastic and energetic!',
-    emoji: '🤩'
-  },
-  anxious: {
+  fearful: {
     icon: AlertTriangle,
-    color: 'text-emotion-anxious',
-    bgColor: 'bg-emotion-anxious/10',
-    borderColor: 'border-emotion-anxious/20',
-    description: 'You sound worried or nervous.',
+    color: 'text-emotion-fearful',
+    bgColor: 'bg-emotion-fearful/10',
+    borderColor: 'border-emotion-fearful/20',
+    description: 'You sound worried or afraid.',
     emoji: '😰'
+  },
+  disgust: {
+    icon: ThumbsDown,
+    color: 'text-emotion-disgust',
+    bgColor: 'bg-emotion-disgust/10',
+    borderColor: 'border-emotion-disgust/20',
+    description: 'You sound put off or disgusted.',
+    emoji: '🤢'
+  },
+  surprised: {
+    icon: Zap,
+    color: 'text-emotion-surprised',
+    bgColor: 'bg-emotion-surprised/10',
+    borderColor: 'border-emotion-surprised/20',
+    description: 'You sound surprised.',
+    emoji: '😮'
   },
   neutral: {
     icon: Meh,
@@ -177,6 +186,25 @@ export default function EmotionDisplay({ emotionData }: EmotionDisplayProps) {
             <span>{emotionData.timestamp.toLocaleTimeString()}</span>
           </div>
         </motion.div>
+
+        {/* Model details */}
+        {emotionData.probabilities && (
+          <div className="text-xs text-gray-500 space-y-1">
+            <p>
+              Top guesses:{' '}
+              {Object.entries(emotionData.probabilities)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .map(([label, p]) => `${label} ${Math.round(p * 100)}%`)
+                .join(', ')}
+            </p>
+            {emotionData.backend && emotionData.inferenceMs !== undefined && (
+              <p>
+                Ran in your browser ({emotionData.backend}) in {Math.round(emotionData.inferenceMs)} ms
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Action Buttons */}
         <motion.div

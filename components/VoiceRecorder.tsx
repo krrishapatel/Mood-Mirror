@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { Mic, MicOff, Square, Play, Pause } from 'lucide-react'
 import { EmotionData } from '@/types/emotion'
 import toast from 'react-hot-toast'
+import { analyzeEmotion as runEmotionModel, getSession } from '@/utils/emotionDetection'
 
 interface VoiceRecorderProps {
   onRecordingStart: () => void
@@ -12,6 +13,7 @@ interface VoiceRecorderProps {
   onEmotionDetected: (emotionData: EmotionData) => void
   isRecording: boolean
   isAnalyzing: boolean
+  onAnalysisFailed?: () => void
 }
 
 export default function VoiceRecorder({
@@ -19,7 +21,8 @@ export default function VoiceRecorder({
   onRecordingStop,
   onEmotionDetected,
   isRecording,
-  isAnalyzing
+  isAnalyzing,
+  onAnalysisFailed
 }: VoiceRecorderProps) {
   const [isMicAvailable, setIsMicAvailable] = useState(false)
   const [recordingTime, setRecordingTime] = useState(0)
@@ -33,9 +36,12 @@ export default function VoiceRecorder({
   const microphoneRef = useRef<MediaStreamAudioSourceNode | null>(null)
   const animationFrameRef = useRef<number>()
   const timerRef = useRef<NodeJS.Timeout>()
+  const recordingTimeRef = useRef(0)
 
   useEffect(() => {
     checkMicrophonePermission()
+    // Start downloading the model while the user records
+    getSession().catch(err => console.error('Failed to load emotion model:', err))
     return () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current)
@@ -88,7 +94,7 @@ export default function VoiceRecorder({
       }
 
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' })
+        const audioBlob = new Blob(audioChunksRef.current, { type: mediaRecorderRef.current?.mimeType || 'audio/webm' })
         await analyzeEmotion(audioBlob)
       }
 
@@ -98,8 +104,10 @@ export default function VoiceRecorder({
 
       // Start timer
       setRecordingTime(0)
+      recordingTimeRef.current = 0
       timerRef.current = setInterval(() => {
-        setRecordingTime(prev => prev + 1)
+        recordingTimeRef.current += 1
+        setRecordingTime(recordingTimeRef.current)
       }, 1000)
 
     } catch (error) {
@@ -147,22 +155,15 @@ export default function VoiceRecorder({
   }
 
   const analyzeEmotion = async (audioBlob: Blob) => {
-    // Simulate emotion detection - in a real app, this would call an AI service
-    const emotions = ['happy', 'sad', 'angry', 'calm', 'excited', 'anxious', 'neutral'] as const
-    const randomEmotion = emotions[Math.floor(Math.random() * emotions.length)]
-    const confidence = Math.random() * 0.4 + 0.6 // 60-100% confidence
-
-    // Simulate processing delay
-    await new Promise(resolve => setTimeout(resolve, 2000))
-
-    const emotionData: EmotionData = {
-      emotion: randomEmotion,
-      confidence,
-      timestamp: new Date(),
-      audioDuration: recordingTime
+    // Runs the ONNX model in the browser (utils/emotionDetection.ts)
+    try {
+      const emotionData: EmotionData = await runEmotionModel(audioBlob, recordingTimeRef.current)
+      onEmotionDetected(emotionData)
+    } catch (error) {
+      console.error('Emotion detection failed:', error)
+      toast.error('Could not analyze the recording. Please try again.')
+      onAnalysisFailed?.()
     }
-
-    onEmotionDetected(emotionData)
   }
 
   const formatTime = (seconds: number) => {
