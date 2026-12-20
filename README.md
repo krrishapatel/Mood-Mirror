@@ -8,7 +8,7 @@ The model is trained on the RAVDESS speech dataset, exported to ONNX, and run cl
 
 - Records from the microphone with the MediaRecorder and Web Audio APIs, with a live audio level meter and a timer
 - Decodes the clip, resamples it to 16 kHz, computes log-mel features in TypeScript, and runs the CNN in the browser
-- Shows the predicted emotion, its probability, the top three guesses, the backend used, and how long inference took
+- Shows the predicted emotion, a probability bar for each of the eight labels, the backend used, and how long inference took
 - Dashboard with the distribution of emotions, recent recordings, and time filters
 - Eight labels, the same ones RAVDESS uses: neutral, calm, happy, sad, angry, fearful, disgust, surprised
 
@@ -175,7 +175,7 @@ app/
 components/
 ├── Header.tsx
 ├── VoiceRecorder.tsx        # mic permissions, capture, level meter, timer, calls the model
-├── EmotionDisplay.tsx       # result, probability, top guesses, backend and latency
+├── EmotionDisplay.tsx       # result, probability bars, backend and latency
 └── EmotionDashboard.tsx     # stats, trends, history
 types/emotion.ts             # label list in model output order
 utils/

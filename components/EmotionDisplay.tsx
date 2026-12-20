@@ -19,12 +19,13 @@ interface EmotionDisplayProps {
   emotionData: EmotionData
 }
 
-const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bgColor: string; borderColor: string; description: string; emoji: string }> = {
+const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bgColor: string; borderColor: string; barColor: string; description: string; emoji: string }> = {
   happy: {
     icon: Smile,
     color: 'text-emotion-happy',
     bgColor: 'bg-emotion-happy/10',
     borderColor: 'border-emotion-happy/20',
+    barColor: 'bg-emotion-happy',
     description: 'You sound cheerful and positive!',
     emoji: '😊'
   },
@@ -33,6 +34,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-sad',
     bgColor: 'bg-emotion-sad/10',
     borderColor: 'border-emotion-sad/20',
+    barColor: 'bg-emotion-sad',
     description: 'You sound a bit down or melancholic.',
     emoji: '😢'
   },
@@ -41,6 +43,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-angry',
     bgColor: 'bg-emotion-angry/10',
     borderColor: 'border-emotion-angry/20',
+    barColor: 'bg-emotion-angry',
     description: 'You sound frustrated or upset.',
     emoji: '😠'
   },
@@ -49,6 +52,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-calm',
     bgColor: 'bg-emotion-calm/10',
     borderColor: 'border-emotion-calm/20',
+    barColor: 'bg-emotion-calm',
     description: 'You sound peaceful and relaxed.',
     emoji: '😌'
   },
@@ -57,6 +61,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-fearful',
     bgColor: 'bg-emotion-fearful/10',
     borderColor: 'border-emotion-fearful/20',
+    barColor: 'bg-emotion-fearful',
     description: 'You sound worried or afraid.',
     emoji: '😰'
   },
@@ -65,6 +70,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-disgust',
     bgColor: 'bg-emotion-disgust/10',
     borderColor: 'border-emotion-disgust/20',
+    barColor: 'bg-emotion-disgust',
     description: 'You sound put off or disgusted.',
     emoji: '🤢'
   },
@@ -73,6 +79,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-surprised',
     bgColor: 'bg-emotion-surprised/10',
     borderColor: 'border-emotion-surprised/20',
+    barColor: 'bg-emotion-surprised',
     description: 'You sound surprised.',
     emoji: '😮'
   },
@@ -81,6 +88,7 @@ const emotionConfig: Record<EmotionType, { icon: typeof Smile; color: string; bg
     color: 'text-emotion-neutral',
     bgColor: 'bg-emotion-neutral/10',
     borderColor: 'border-emotion-neutral/20',
+    barColor: 'bg-emotion-neutral',
     description: 'You sound balanced and neutral.',
     emoji: '😐'
   }
@@ -189,21 +197,42 @@ export default function EmotionDisplay({ emotionData }: EmotionDisplayProps) {
 
         {/* Model details */}
         {emotionData.probabilities && (
-          <div className="text-xs text-gray-500 space-y-1">
-            <p>
-              Top guesses:{' '}
-              {Object.entries(emotionData.probabilities)
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.55 }}
+            className="space-y-3 text-left"
+          >
+            <p className="text-sm text-gray-600 text-center">All guesses</p>
+            <ul className="space-y-1.5">
+              {(Object.entries(emotionData.probabilities) as [EmotionType, number][])
                 .sort((a, b) => b[1] - a[1])
-                .slice(0, 3)
-                .map(([label, p]) => `${label} ${Math.round(p * 100)}%`)
-                .join(', ')}
-            </p>
+                .map(([label, p], i) => {
+                  const pct = Math.round(p * 100)
+                  return (
+                    <li key={label} className="flex items-center gap-3 text-xs">
+                      <span className="w-20 shrink-0 capitalize text-gray-700">
+                        {emotionConfig[label].emoji} {label}
+                      </span>
+                      <div className="flex-1 bg-gray-200 rounded-full h-2" role="progressbar" aria-label={`${label} probability`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${p * 100}%` }}
+                          transition={{ duration: 0.8, delay: 0.6 + i * 0.05 }}
+                          className={`h-2 rounded-full ${emotionConfig[label].barColor}`}
+                        />
+                      </div>
+                      <span className="w-9 shrink-0 text-right tabular-nums text-gray-500">{pct}%</span>
+                    </li>
+                  )
+                })}
+            </ul>
             {emotionData.backend && emotionData.inferenceMs !== undefined && (
-              <p>
+              <p className="text-xs text-gray-500 text-center">
                 Ran in your browser ({emotionData.backend}) in {Math.round(emotionData.inferenceMs)} ms
               </p>
             )}
-          </div>
+          </motion.div>
         )}
 
         {/* Action Buttons */}
