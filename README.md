@@ -54,6 +54,8 @@ Each window is a 64 x 297 input. The clip's prediction is the average of the win
 
 Parity check: `ml/parity_check.py` computes Python features for 7 inputs (6 random RAVDESS clips plus one 14 s concatenation that produces 11 windows) and `ml/parity_check.mjs` runs the TypeScript code on the same waveforms. The maximum absolute difference was 0 on every input (both sides end in float32). The Python filterbank matches `librosa.filters.mel` to 1.1e-9. Not covered by this check: browser resampling (OfflineAudioContext) differs from the librosa/soxr resampling used in training.
 
+`ml/test_features.py` turns this into a test: it runs the same comparison on synthetic clips (short, silent edges, a chirp, 14 s of noise bursts), so it works without the dataset, and on the RAVDESS clips too when `ml/data/parity.json` exists. It also checks the filterbank against librosa. Run it with `npm test`.
+
 ### Model
 
 4 conv blocks (3x3 conv, batch norm, ReLU, 2x2 max pool; 16/32/64/128 channels), global average pooling, dropout 0.3, and a linear layer to 8 classes. 98,424 parameters; the ONNX file is 395,565 bytes (386 KB). Trained on CPU for 60 epochs with AdamW, one-cycle learning rate, label smoothing 0.1, SpecAugment-style time and frequency masking, and random 3 s crops. The checkpoint with the best validation macro-F1 (epoch 53) was exported. ONNX output matches PyTorch to 4.5e-6.
@@ -124,7 +126,7 @@ All on an Apple M4 (16 GB) that had other heavy jobs running (load average about
 ```bash
 # Python 3.12 environment
 uv venv .venv -p 3.12
-uv pip install --python .venv/bin/python torch librosa soundfile scikit-learn onnx onnxruntime matplotlib
+uv pip install --python .venv/bin/python torch librosa soundfile scikit-learn onnx onnxruntime matplotlib pytest
 
 # data (208 MB zip, 1,440 WAV files)
 mkdir -p ml/data/raw && cd ml/data/raw
@@ -137,6 +139,7 @@ unzip -q speech.zip -d ravdess && rm speech.zip && cd ../../..
 
 # TypeScript vs Python feature parity
 .venv/bin/python ml/parity_check.py ml/data/raw/ravdess && node ml/parity_check.mjs
+npm test                                              # same check as a pytest test
 
 # latency
 .venv/bin/python ml/bench_latency.py
@@ -184,6 +187,7 @@ ml/
 ├── prepare.py               # load + resample + trim RAVDESS
 ├── train.py                 # baselines, CNN, ONNX export, cross-validation
 ├── parity_check.py / .mjs   # Python vs TypeScript feature check
+├── test_features.py         # pytest version of the parity check
 ├── bench_latency.py / .mjs  # latency measurements
 ├── results.json, results_cv.json, confusion_matrix.png
 scripts/copy-ort-wasm.js

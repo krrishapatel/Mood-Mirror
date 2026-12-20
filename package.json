@@ -9,7 +9,8 @@
     "prebuild": "node scripts/copy-ort-wasm.js",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": ".venv/bin/python -m pytest ml -q"
   },
   "dependencies": {
     "next": "^14.0.0",

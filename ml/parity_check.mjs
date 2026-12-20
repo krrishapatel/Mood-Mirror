@@ -1,9 +1,11 @@
-// Compare utils/audioFeatures.ts against ml/features.py on the clips in ml/data/parity.json.
+// Compare utils/audioFeatures.ts against ml/features.py on the clips in ml/data/parity.json
+// (or the JSON file given as the first argument).
 // Node >= 22.18 / 23.6 runs .ts files directly (type stripping).
 import { readFileSync } from 'node:fs'
 import { featuresForClip, N_MELS, N_FRAMES } from '../utils/audioFeatures.ts'
 
-const clips = JSON.parse(readFileSync(new URL('./data/parity.json', import.meta.url)))
+const input = process.argv[2] ?? new URL('./data/parity.json', import.meta.url)
+const clips = JSON.parse(readFileSync(input))
 let worst = 0
 for (const c of clips) {
   const { data, numWindows } = featuresForClip(Float64Array.from(c.audio))
