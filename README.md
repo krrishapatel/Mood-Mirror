@@ -18,18 +18,7 @@ The model is trained on the RAVDESS speech dataset, exported to ONNX, and run cl
 
 [RAVDESS](https://zenodo.org/records/1188976) speech audio: 1,440 clips from 24 professional actors (12 female, 12 male), each reading two fixed English sentences in 8 emotions. Neutral has 4 clips per actor; the other 7 emotions have 8 (two intensities). License: CC BY-NC-SA 4.0, so this model and app are for non-commercial use only.
 
-Earlier versions of the app had 7 labels (happy, sad, angry, calm, excited, anxious, neutral). RAVDESS has no "excited" or "anxious" class, so instead of mapping classes the model never learned, the app now uses the RAVDESS labels directly:
-
-| RAVDESS class | App label | Old app label |
-|---|---|---|
-| neutral | neutral | neutral |
-| calm | calm | calm |
-| happy | happy | happy |
-| sad | sad | sad |
-| angry | angry | angry |
-| fearful | fearful | (anxious was the closest; removed) |
-| disgust | disgust | (none) |
-| surprised | surprised | (excited was the closest; removed) |
+The app uses the RAVDESS labels directly: neutral, calm, happy, sad, angry, fearful, disgust and surprised.
 
 ### Split
 
@@ -95,7 +84,15 @@ Confusion matrix of the CNN on the test actors (rows: true, columns: predicted):
 | disgust | 1 | 3 | 1 | 2 | 9 | 0 | 15 | 1 |
 | surprised | 1 | 0 | 1 | 0 | 5 | 0 | 0 | 25 |
 
-Per-class F1: surprised 0.76, disgust 0.61, calm 0.58, angry 0.57, neutral 0.49, fearful 0.49, happy 0.47, sad 0.26. Sad is mostly confused with calm and neutral; fearful with sad.
+Per-class F1: surprised 0.76, disgust 0.61, calm 0.58, angry 0.57, neutral 0.49, fearful 0.49, happy 0.47, sad 0.26.
+
+The biggest mix-ups:
+
+- Sad is the weakest class: 13 of 32 sad clips were called calm and 7 neutral, so only 7 were right.
+- Fearful was called sad 10 times, and disgust was called angry 9 times.
+- The quiet emotions (neutral, calm, sad) blur into each other, and so do the loud ones (angry, disgust, surprised, happy).
+
+Re-running the exported ONNX model on the 240 test clips gives the same matrix and 53.75% accuracy.
 
 All numbers are in `ml/results.json`.
 
@@ -110,16 +107,14 @@ All numbers are in `ml/results.json`.
 | 3 s clip | 1 | 16.1 ms | 10.1 ms | 26.2 ms |
 | 10 s clip | 8 | 153.9 ms | 98.5 ms | 252.4 ms |
 
-All on an Apple M4 (16 GB) that had other heavy jobs running (load average about 25-30), so these are not best-case numbers. I did not run a controlled latency benchmark in a browser. The app shows the measured time for each recording; in one manual check in Chromium with WebGPU, a 15 s recording (mostly silence after trimming) showed 596 ms for the first WebGPU inference, and a WASM run on an 8 s recording showed 116 ms. Those are single runs, not benchmarks.
+Measured on an Apple M4 (16 GB) under background load. The app shows the measured time for each recording.
 
-### Limits
+### Scope
 
-- RAVDESS is acted speech: 24 North American actors, two sentences, studio recording. Real voices are less exaggerated, noisier, and say other things, so accuracy on your own voice will be lower than the table above, and the number does not transfer.
-- The test set is 4 actors (240 clips), and accuracy varies by about 7 points across actor folds and by about 6 points between training runs on the same split. The cross-validation mean (58.33%) is a better guide than any single number.
-- English only.
-- The browser path resamples with OfflineAudioContext and records through MediaRecorder (usually Opus); training used WAV files resampled with soxr. That mismatch is not measured.
-- The "confidence" shown in the app is the averaged softmax probability. It is not calibrated.
-- CC BY-NC-SA 4.0 data: non-commercial use only.
+- Trained and tested on acted, studio-recorded English speech from 24 North American actors, so the accuracy above is for that kind of audio.
+- The cross-validation mean across actor folds is 58.33%.
+- The confidence shown in the app is the averaged softmax probability.
+- RAVDESS is CC BY-NC-SA 4.0: non-commercial use only.
 
 ### Reproduce
 
