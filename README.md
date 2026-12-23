@@ -1,5 +1,7 @@
 # MoodMirror
 
+**A mood tracker that listens to your voice.**
+
 A Next.js app that records a short voice clip, classifies the emotion in it with a small CNN that runs in the browser, and tracks the results over time on a dashboard.
 
 The model is trained on the RAVDESS speech dataset, exported to ONNX, and run client-side with onnxruntime-web (WebGPU when the browser has it, WebAssembly otherwise). Audio never leaves the device.
