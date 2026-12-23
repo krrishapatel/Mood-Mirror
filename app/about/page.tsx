@@ -1,14 +1,15 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import Header from '@/components/Header'
-import { Users, Target, Award, Lightbulb, Heart, Globe, Zap, Shield } from 'lucide-react'
+import { Users, Target, Lightbulb, Heart, Mic, Shield } from 'lucide-react'
 
 export default function AboutPage() {
   const stats = [
     { number: '8', label: 'Emotions recognized', icon: Users },
     { number: '53.75%', label: 'Test accuracy, 8 emotions', icon: Target },
-    { number: '24/7', label: 'Availability', icon: Zap },
+    { number: '1,440', label: 'Clips in the dataset', icon: Mic },
     { number: 'On-device', label: 'Audio never leaves your browser', icon: Shield }
   ]
 
@@ -16,22 +17,17 @@ export default function AboutPage() {
     {
       icon: Heart,
       title: 'Empathy First',
-      description: 'We believe technology should understand and support human emotions, not replace them.'
+      description: 'Technology should help people notice how they feel.'
     },
     {
       icon: Shield,
       title: 'Privacy & Security',
-      description: 'Your data belongs to you. We process everything locally and never store personal information.'
+      description: 'Your data belongs to you. Every recording is processed on your own device.'
     },
     {
       icon: Target,
-      title: 'Accuracy & Reliability',
-      description: 'We continuously improve our AI models to provide the most accurate emotion detection possible.'
-    },
-    {
-      icon: Globe,
-      title: 'Accessibility',
-      description: 'Mental wellness tools should be available to everyone, regardless of background or location.'
+      title: 'Honest Results',
+      description: 'Accuracy is measured on speakers the model never heard, and every result shows its probabilities.'
     }
   ]
 
@@ -51,8 +47,7 @@ export default function AboutPage() {
             About MoodMirror
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We're on a mission to revolutionize mental wellness through advanced AI-powered 
-            voice emotion detection, making emotional awareness accessible to everyone.
+            A browser app that listens to a few seconds of speech and guesses the emotion in it.
           </p>
         </motion.div>
 
@@ -65,23 +60,15 @@ export default function AboutPage() {
         >
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
             <div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-6">Our Mission</h2>
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">What It Does</h2>
               <p className="text-lg text-gray-600 mb-6">
-                At MoodMirror, we believe that understanding our emotions is the first step 
-                toward better mental health. Our advanced AI technology provides real-time 
-                insights into emotional patterns, helping users develop greater self-awareness 
-                and emotional intelligence.
-              </p>
-              <p className="text-lg text-gray-600 mb-6">
-                We're committed to making mental wellness tools accessible, accurate, and 
-                privacy-focused. By combining cutting-edge machine learning with user-centered 
-                design, we're creating a platform that truly understands and supports your 
-                emotional journey.
+                MoodMirror turns a short voice clip into a guess about the emotion in it, and keeps
+                a dashboard so you can compare recordings.
               </p>
               <div className="flex items-center space-x-4">
                 <Lightbulb className="w-8 h-8 text-yellow-500" />
                 <span className="text-lg font-semibold text-gray-800">
-                  "Technology that understands the human heart"
+                  What does your voice give away?
                 </span>
               </div>
             </div>
@@ -89,19 +76,18 @@ export default function AboutPage() {
               <div className="w-24 h-24 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Target className="w-12 h-12 text-blue-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">Vision 2030</h3>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">Made for Reflection</h3>
               <p className="text-gray-600 mb-6">
-                To become the world's leading platform for emotional intelligence and mental wellness, 
-                helping millions of people understand and manage their emotions effectively.
+                Record a clip, see what the model hears, and decide for yourself whether it fits.
               </p>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">1M+</div>
-                  <div className="text-gray-500">Users</div>
+                  <div className="text-2xl font-bold text-blue-600">8</div>
+                  <div className="text-gray-500">Emotions</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-purple-600">50+</div>
-                  <div className="text-gray-500">Countries</div>
+                  <div className="text-2xl font-bold text-purple-600">24</div>
+                  <div className="text-gray-500">Voices in the dataset</div>
                 </div>
               </div>
             </div>
@@ -142,13 +128,13 @@ export default function AboutPage() {
           className="mb-20"
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">Our Values</h2>
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">Values</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              The principles that guide everything we do at MoodMirror.
+              The principles that guide MoodMirror.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {values.map((value, index) => (
               <motion.div
                 key={value.title}
@@ -180,9 +166,9 @@ export default function AboutPage() {
         >
           <div className="emotion-card p-8 max-w-4xl mx-auto">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-800 mb-4">Our Story</h2>
+              <h2 className="text-3xl font-bold text-gray-800 mb-4">The Story</h2>
               <p className="text-gray-600">
-                How MoodMirror came to be and where we're headed.
+                How MoodMirror came to be.
               </p>
             </div>
             
@@ -213,16 +199,15 @@ export default function AboutPage() {
           className="text-center"
         >
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            Join Us on This Journey
+            Try It Yourself
           </h2>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            Whether you're a user, developer, or mental health professional, 
-            there's a place for you in the MoodMirror community.
+            All it takes is a few seconds and a microphone.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold">
-              Try MoodMirror
-            </button>
+            <Link href="/" className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold">
+            Try MoodMirror
+          </Link>
           </div>
         </motion.div>
       </main>

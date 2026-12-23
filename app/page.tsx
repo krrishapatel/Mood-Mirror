@@ -47,8 +47,7 @@ export default function Home() {
             MoodMirror
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Discover your emotional patterns through the power of voice analysis. 
-            Speak naturally and get instant insights into your mood.
+            Record a few seconds of speech and see which emotion the model hears.
           </p>
         </motion.div>
 
@@ -112,8 +111,7 @@ export default function Home() {
               Why Choose MoodMirror?
             </h2>
             <p className="text-gray-600 max-w-3xl mx-auto">
-              Our advanced AI technology provides accurate emotion detection 
-              with real-time feedback and comprehensive mood tracking.
+              Record a short clip, see which of 8 emotions the model hears, and compare your recordings.
             </p>
           </div>
 
@@ -124,9 +122,9 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Real-time Analysis</h3>
+              <h3 className="text-xl font-semibold mb-2">Quick Results</h3>
               <p className="text-gray-600">
-                Get instant emotion feedback as you speak with our advanced AI technology.
+                See the result and a probability for each emotion after you stop recording.
               </p>
             </div>
 
@@ -138,7 +136,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-semibold mb-2">Mood Tracking</h3>
               <p className="text-gray-600">
-                Track your emotional patterns over time and discover insights about your mood.
+                A dashboard shows which emotions come up most across your recordings.
               </p>
             </div>
 
@@ -150,7 +148,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-semibold mb-2">Privacy First</h3>
               <p className="text-gray-600">
-                Your voice data is processed locally and never stored on our servers.
+                The model runs in your browser, so your audio never leaves your device.
               </p>
             </div>
           </div>
@@ -175,11 +173,10 @@ export default function Home() {
         >
           <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-12 text-center">
             <h2 className="text-3xl font-bold text-gray-800 mb-4">
-              Ready to Discover Your Emotional Patterns?
+              Ready to Try It?
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Start your journey to better emotional awareness today. 
-              Our advanced AI technology is ready to help you understand your mood better.
+              All it takes is a few seconds and a microphone. Your audio stays on your device.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
@@ -197,7 +194,7 @@ export default function Home() {
                 href="/about" 
                 className="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-300 text-lg font-semibold"
               >
-                Learn More About Us
+                Learn More
               </Link>
             </div>
           </div>

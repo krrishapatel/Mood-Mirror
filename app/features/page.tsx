@@ -1,46 +1,35 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import Header from '@/components/Header'
-import { ArrowRight, Brain, Shield, BarChart3, Zap, Users, Heart } from 'lucide-react'
+import { ArrowRight, Brain, Shield, BarChart3, Zap } from 'lucide-react'
 
 export default function FeaturesPage() {
   const features = [
     {
       icon: Brain,
-      title: 'Advanced AI Emotion Detection',
-      description: 'Powered by state-of-the-art machine learning algorithms that analyze voice patterns, pitch, rhythm, and spectral features for accurate emotion recognition.',
-      benefits: ['Real-time analysis', 'Context-aware detection', 'Continuous learning']
+      title: 'Voice Emotion Detection',
+      description: 'A small neural network listens to a short clip and picks from 8 emotions: neutral, calm, happy, sad, angry, fearful, disgust and surprised.',
+      benefits: ['8 emotions', 'A probability for each one', 'Tested on speakers it never heard']
     },
     {
       icon: Shield,
-      title: 'Privacy-First Approach',
-      description: 'Your voice data is processed locally and never stored on our servers. All analysis happens in real-time with complete privacy protection.',
-      benefits: ['Local processing', 'No data storage', 'End-to-end encryption']
+      title: 'Private by Design',
+      description: 'The model runs in your browser, so your audio never leaves your device.',
+      benefits: ['On-device processing', 'No account needed', 'No audio uploads']
     },
     {
       icon: BarChart3,
-      title: 'Comprehensive Mood Tracking',
-      description: 'Track your emotional patterns over time with detailed analytics, trends, and insights to better understand your mental wellness journey.',
-      benefits: ['Historical data', 'Trend analysis', 'Personalized insights']
+      title: 'Mood Dashboard',
+      description: 'See how your recordings compare: which emotions come up most, your recent clips, and filters by time.',
+      benefits: ['Emotion breakdown', 'Recent recordings', 'Time filters']
     },
     {
       icon: Zap,
-      title: 'Real-Time Feedback',
-      description: 'Get instant emotion feedback as you speak, with immediate insights and recommendations to help you understand and manage your emotional state.',
-      benefits: ['Instant results', 'Live feedback', 'Actionable insights']
-    },
-    {
-      icon: Users,
-      title: 'Multi-Platform Support',
-      description: 'Access MoodMirror from any device - desktop, tablet, or mobile. Your data syncs seamlessly across all platforms.',
-      benefits: ['Cross-platform', 'Cloud sync', 'Offline capability']
-    },
-    {
-      icon: Heart,
-      title: 'Wellness Recommendations',
-      description: 'Receive personalized recommendations based on your emotional patterns, helping you develop healthier habits and emotional awareness.',
-      benefits: ['Personalized tips', 'Wellness guidance', 'Progress tracking']
+      title: 'Quick Results',
+      description: 'Stop recording to see the result, along with how long the model took.',
+      benefits: ['Live audio level meter', 'WebGPU when available', 'Inference time shown']
     }
   ]
 
@@ -60,13 +49,12 @@ export default function FeaturesPage() {
             Features
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Discover the powerful capabilities that make MoodMirror the most advanced 
-            voice emotion detection platform available.
+            Record a few seconds of speech and see which emotion the model hears.
           </p>
         </motion.div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
@@ -101,34 +89,34 @@ export default function FeaturesPage() {
         >
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold text-gray-800 mb-4">
-              Cutting-Edge Technology
+              How It Works
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Built with the latest advancements in AI, machine learning, and audio processing.
+              From your voice to a result, all in the browser.
             </p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             <div className="text-center">
               <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-blue-600 font-bold text-lg">ML</span>
+                <span className="text-blue-600 font-bold text-lg">1</span>
               </div>
-              <h3 className="font-semibold mb-2">Machine Learning</h3>
-              <p className="text-sm text-gray-600">Advanced neural networks trained on diverse voice patterns</p>
+              <h3 className="font-semibold mb-2">Listen</h3>
+              <p className="text-sm text-gray-600">Your clip is trimmed and resampled to 16 kHz</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-purple-600 font-bold text-lg">AI</span>
+                <span className="text-purple-600 font-bold text-lg">2</span>
               </div>
-              <h3 className="font-semibold mb-2">Artificial Intelligence</h3>
-              <p className="text-sm text-gray-600">Context-aware emotion analysis with natural language processing</p>
+              <h3 className="font-semibold mb-2">Transform</h3>
+              <p className="text-sm text-gray-600">It becomes a mel spectrogram, a picture of the sound</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-green-600 font-bold text-lg">API</span>
+                <span className="text-green-600 font-bold text-lg">3</span>
               </div>
-              <h3 className="font-semibold mb-2">Real-time API</h3>
-              <p className="text-sm text-gray-600">Lightning-fast processing with sub-second response times</p>
+              <h3 className="font-semibold mb-2">Classify</h3>
+              <p className="text-sm text-gray-600">A convolutional network trained on the RAVDESS dataset scores all 8 emotions</p>
             </div>
           </div>
         </motion.section>
@@ -141,15 +129,15 @@ export default function FeaturesPage() {
           className="text-center"
         >
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            Ready to Experience the Future of Emotion Detection?
+            Try It Yourself
           </h2>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
             Record a few seconds of speech and see what the model hears. It runs entirely
             in your browser, so your audio never leaves your device.
           </p>
-          <button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 text-lg font-semibold">
-            Get Started Now
-          </button>
+          <Link href="/" className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold">
+            Try MoodMirror
+          </Link>
         </motion.div>
       </main>
     </div>
