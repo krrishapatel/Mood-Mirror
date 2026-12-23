@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'MoodMirror - Voice Emotion Detection',
   description: 'Real-time voice emotion detection and mood tracking platform. Discover your emotional patterns through voice analysis.',
   keywords: ['voice emotion detection', 'mood tracking', 'AI emotion analysis', 'wellness', 'mental health'],
-  authors: [{ name: 'MoodMirror Team' }],
+  authors: [{ name: 'Krrisha Patel' }],
   openGraph: {
     title: 'MoodMirror - Voice Emotion Detection',
     description: 'Real-time voice emotion detection and mood tracking platform',

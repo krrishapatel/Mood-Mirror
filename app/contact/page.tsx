@@ -3,22 +3,22 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Header from '@/components/Header'
-import { Mail, Phone, MapPin, Send, MessageCircle, Users, Globe } from 'lucide-react'
+import { Mail, Send, MessageCircle, Globe } from 'lucide-react'
+
+const EMAIL = 'krrishapatel26@gmail.com'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
     subject: '',
     message: ''
   })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log('Form submitted:', formData)
-    alert('Thank you for your message! We\'ll get back to you soon.')
-    setFormData({ name: '', email: '', subject: '', message: '' })
+    // No server here: open the visitor's email app with the message filled in.
+    const body = `${formData.message}\n\n${formData.name}`
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -31,32 +31,30 @@ export default function ContactPage() {
   const contactMethods = [
     {
       icon: Mail,
-      title: 'Email Us',
-      description: 'Send us an email anytime',
-      contact: 'hello@moodmirror.com',
-      action: 'mailto:hello@moodmirror.com'
+      title: 'Email',
+      description: 'Questions or feedback',
+      contact: EMAIL,
+      action: `mailto:${EMAIL}`
     },
     {
       icon: MessageCircle,
-      title: 'Live Chat',
-      description: 'Chat with our support team',
-      contact: 'Available 24/7',
-      action: '#'
+      title: 'GitHub',
+      description: 'Report a bug or suggest a feature',
+      contact: 'Open an issue',
+      action: 'https://github.com/krrishapatel/Mood-Mirror/issues'
     },
     {
-      icon: Phone,
-      title: 'Call Us',
-      description: 'Speak with our team',
-      contact: '+1 (555) 123-4567',
-      action: 'tel:+15551234567'
+      icon: Globe,
+      title: 'Portfolio',
+      description: 'See my other projects',
+      contact: 'krrishapatel.vercel.app',
+      action: 'https://krrishapatel.vercel.app/'
     }
   ]
 
   const socialLinks = [
-    { name: 'Twitter', icon: '𝕏', url: '#' },
-    { name: 'LinkedIn', icon: 'in', url: '#' },
-    { name: 'GitHub', icon: '⌥', url: '#' },
-    { name: 'Discord', icon: '◈', url: '#' }
+    { name: 'LinkedIn', icon: 'in', url: 'https://linkedin.com/in/krrishapatel' },
+    { name: 'GitHub', icon: '⌥', url: 'https://github.com/krrishapatel' }
   ]
 
   return (
@@ -76,7 +74,7 @@ export default function ContactPage() {
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Have questions about MoodMirror? Want to share feedback? 
-            We'd love to hear from you. Reach out and let's start a conversation.
+            I'd love to hear from you.
           </p>
         </motion.div>
 
@@ -88,42 +86,25 @@ export default function ContactPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="emotion-card p-8"
           >
-            <h2 className="text-2xl font-semibold mb-6 text-gray-800">Send us a Message</h2>
+            <h2 className="text-2xl font-semibold mb-6 text-gray-800">Send a Message</h2>
             
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    placeholder="your@email.com"
-                  />
-                </div>
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                  placeholder="Your name"
+                />
               </div>
-              
+
               <div>
                 <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
                   Subject
@@ -152,7 +133,7 @@ export default function ContactPage() {
                   required
                   rows={5}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none"
-                  placeholder="Tell us more..."
+                  placeholder="Tell me more..."
                 />
               </div>
               
@@ -163,6 +144,7 @@ export default function ContactPage() {
                 <Send className="w-5 h-5 mr-2" />
                 Send Message
               </button>
+              <p className="text-sm text-gray-500 text-center">Opens in your email app.</p>
             </form>
           </motion.div>
 
@@ -202,39 +184,14 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Office Location */}
+            {/* Social Links */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.8 }}
               className="emotion-card p-6"
             >
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-r from-green-100 to-blue-100 rounded-full flex items-center justify-center">
-                  <MapPin className="w-6 h-6 text-green-600" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Office Location</h3>
-                  <p className="text-gray-600 mb-2">
-                    123 Innovation Drive<br />
-                    Tech Valley, CA 94000<br />
-                    United States
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Open Monday - Friday, 9:00 AM - 6:00 PM PST
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.0 }}
-              className="emotion-card p-6"
-            >
-              <h3 className="font-semibold text-gray-800 mb-4">Follow Us</h3>
+              <h3 className="font-semibold text-gray-800 mb-4">Find Me</h3>
               <div className="flex space-x-4">
                 {socialLinks.map((social, index) => (
                   <motion.a
@@ -291,13 +248,6 @@ export default function ContactPage() {
               <p className="text-gray-600">
                 MoodMirror works on all modern browsers and devices including 
                 desktop, tablet, and mobile phones.
-              </p>
-            </div>
-            <div className="emotion-card p-6">
-              <h3 className="font-semibold text-gray-800 mb-3">Can I export my data?</h3>
-              <p className="text-gray-600">
-                Yes! You can export your emotion history and insights 
-                in various formats including CSV and PDF.
               </p>
             </div>
           </div>
